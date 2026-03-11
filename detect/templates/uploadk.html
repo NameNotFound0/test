@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Deteccion de Armas</title>
+    </head>
+
+    <body>
+    {% block content %}
+      <br>
+      <h1 align="center">Sube una imagen para detectar cuchillo.</h1>
+      <br><br>
+      <div align="center">
+        <form method="post" enctype="multipart/form-data">
+        	{% csrf_token %}
+        	<input type="file" name="document">
+        	<button type="submit">Subir</button>
+        </form>
+      </div>
+    {% endblock %}
+
+    <br><br><br>
+    <div align="center">
+      <button onclick="window.location.href = '/detect/';">Regresar a Inicio</button>
+    </div>
+
+    </body>
+
+</html>
